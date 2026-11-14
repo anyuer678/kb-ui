@@ -145,6 +145,7 @@ export default defineConfig({
             { text: 'ColorPicker 颜色选择', link: '/components/color-picker' },
             { text: 'Transfer 穿梭框', link: '/components/transfer' },
             { text: 'Cascader 级联选择', link: '/components/cascader' },
+            { text: 'InputOTP 验证码输入', link: '/components/input-otp' },
             { text: 'Rate 评分', link: '/components/rate' },
             { text: 'Slider 滑块', link: '/components/slider' },
             { text: 'InputPassword 密码输入', link: '/components/input-password' },

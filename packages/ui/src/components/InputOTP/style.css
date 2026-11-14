@@ -1,0 +1,34 @@
+.kb-otp {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.kb-otp__cell {
+  width: 40px;
+  height: 44px;
+  text-align: center;
+  font-size: 1.1em;
+  font-family: var(--kb-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  border: 1px solid var(--kb-color-border);
+  border-radius: 6px;
+  background: var(--kb-color-bg, #fff);
+  color: var(--kb-color-text);
+  box-sizing: border-box;
+  caret-color: var(--kb-color-primary);
+}
+
+.kb-otp__cell:focus {
+  outline: none;
+  border-color: var(--kb-color-primary);
+  box-shadow: 0 0 0 2px var(--kb-color-primary-bg, rgba(16, 137, 255, 0.15));
+}
+
+.kb-otp__cell--filled {
+  border-color: var(--kb-color-primary);
+}
+
+.kb-otp--disabled .kb-otp__cell {
+  cursor: not-allowed;
+  opacity: 0.55;
+  background: var(--kb-color-bg-disabled, rgba(0, 0, 0, 0.04));
+}
