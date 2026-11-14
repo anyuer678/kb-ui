@@ -31,6 +31,8 @@ export { Title as KbTitle } from './components/Typography'
 export { Ellipsis as KbEllipsis } from './components/Typography'
 export * from './components/Masonry'
 export { Masonry as KbMasonry } from './components/Masonry'
+export * from './components/Scrollbar'
+export { Scrollbar as KbScrollbar } from './components/Scrollbar'
 
 export * from './components/Dialog'
 export { Dialog as KbDialog } from './components/Dialog'

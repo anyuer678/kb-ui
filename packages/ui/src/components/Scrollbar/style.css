@@ -1,0 +1,39 @@
+.kb-scrollbar {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* 内层真实滚动容器：隐藏原生滚动条 */
+.kb-scrollbar__view {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+
+.kb-scrollbar__view::-webkit-scrollbar {
+  display: none;
+}
+
+.kb-scrollbar__track {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  bottom: 2px;
+  width: 6px;
+  border-radius: 3px;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.kb-scrollbar:hover .kb-scrollbar__track {
+  background: var(--kb-color-bg-hover, rgba(0, 0, 0, 0.06));
+}
+
+.kb-scrollbar__thumb {
+  width: 6px;
+  border-radius: 3px;
+  background: var(--kb-color-text-secondary, rgba(0, 0, 0, 0.3));
+  cursor: pointer;
+}
