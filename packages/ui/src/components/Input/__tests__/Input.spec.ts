@@ -28,4 +28,22 @@ describe('KbInput', () => {
     await wrapper.find('.kb-input__clear').trigger('click')
     expect(wrapper.emitted('update:modelValue')![0]).toEqual([''])
   })
+
+  it('min/max/step 透传到原生 input（issue #71）', () => {
+    const wrapper = mount(KbInput, {
+      props: { type: 'number', min: 1, max: '100', step: 0.5 },
+    })
+    const input = wrapper.find('input')
+    expect(input.attributes('min')).toBe('1')
+    expect(input.attributes('max')).toBe('100')
+    expect(input.attributes('step')).toBe('0.5')
+  })
+
+  it('未传 min/max/step 时不渲染对应属性', () => {
+    const wrapper = mount(KbInput, { props: { modelValue: '' } })
+    const input = wrapper.find('input')
+    expect(input.attributes('min')).toBeUndefined()
+    expect(input.attributes('max')).toBeUndefined()
+    expect(input.attributes('step')).toBeUndefined()
+  })
 })

@@ -11,6 +11,12 @@ export interface InputProps {
   readonly?: boolean
   clearable?: boolean
   size?: 'small' | 'medium' | 'large'
+  /** 原生数值约束下界（type="number" 时浏览器生效；未传则不渲染该属性） */
+  min?: number | string
+  /** 原生数值约束上界（type="number" 时浏览器生效；未传则不渲染该属性） */
+  max?: number | string
+  /** 原生数值步长（type="number" 时浏览器生效；未传则不渲染该属性） */
+  step?: number | string
 }
 
 const props = withDefaults(defineProps<InputProps>(), {
@@ -60,6 +66,9 @@ function handleChange(event: Event) {
       :placeholder="placeholder"
       :disabled="disabled"
       :readonly="readonly"
+      :min="min"
+      :max="max"
+      :step="step"
       @input="handleInput"
       @change="handleChange"
       @focus="focused = true; $emit('focus', $event)"
