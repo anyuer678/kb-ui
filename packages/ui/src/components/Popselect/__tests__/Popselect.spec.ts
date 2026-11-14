@@ -93,3 +93,44 @@ describe('KbPopselect 键盘补全', () => {
     expect(wrapper.emitted('update:modelValue')![0]).toEqual(['banana']) // End 跳过 disabled 到最后可用
   })
 })
+
+describe('KbPopselect 分组选项（对齐 Select 分组模型）', () => {
+  const grouped = [
+    { label: '水果', options: [{ label: '苹果', value: 'apple' }, { label: '香蕉', value: 'banana' }] },
+    { label: '蔬菜', options: [{ label: '白菜', value: 'cabbage' }] },
+  ]
+
+  it('渲染组标题与全部扁平选项', async () => {
+    const wrapper = mount(KbPopselect, { props: { options: grouped } })
+    await wrapper.find('.kb-popselect').trigger('click')
+    const groups = document.querySelectorAll('.kb-popselect__group')
+    expect(groups).toHaveLength(2)
+    expect(groups[0].textContent).toBe('水果')
+    expect(document.querySelectorAll('.kb-popselect__option')).toHaveLength(3)
+    wrapper.unmount()
+  })
+
+  it('键盘跨组导航并 Enter 选中', async () => {
+    const wrapper = mount(KbPopselect, { props: { options: grouped } })
+    const trigger = wrapper.find('.kb-popselect')
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+    await trigger.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['cabbage'])
+    wrapper.unmount()
+  })
+
+  it('扁平与分组混排顺序保持', async () => {
+    const mixed = [
+      { label: '苹果', value: 'apple' },
+      { label: '柑橘', options: [{ label: '香蕉', value: 'banana' }] },
+      { label: '白菜', value: 'cabbage' },
+    ]
+    const wrapper = mount(KbPopselect, { props: { options: mixed } })
+    await wrapper.find('.kb-popselect').trigger('click')
+    const opts = Array.from(document.querySelectorAll('.kb-popselect__option'))
+    expect(opts.map((o) => o.textContent)).toEqual(['苹果', '香蕉', '白菜'])
+    wrapper.unmount()
+  })
+})

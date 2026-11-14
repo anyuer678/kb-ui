@@ -33,7 +33,7 @@ const demo = _ref('')
 | 属性 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `modelValue` | `string \| number` | — | 选中值 |
-| `options` | `PopselectOption[]` | — | 选项列表（label/value/disabled） |
+| `options` | `PopselectItem[]` | — | 选项列表；支持分组项 `{ label: 组标题, options: [...] }`（与 Select 同模型），可与散选项混排 |
 | `disabled` | `boolean` | `false` | 禁用（不展开） |
 | `panelWidth` | `number` | — | 面板宽度（px），默认随内容 |
 

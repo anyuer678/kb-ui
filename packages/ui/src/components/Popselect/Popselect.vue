@@ -9,9 +9,17 @@ export interface PopselectOption {
   disabled?: boolean
 }
 
+/** 分组项（与 Select 的分组模型一致）：label 为组标题，options 为组内选项 */
+export interface PopselectOptionGroup {
+  label: string
+  options: PopselectOption[]
+}
+
+export type PopselectItem = PopselectOption | PopselectOptionGroup
+
 export interface PopselectProps {
   modelValue?: string | number
-  options: PopselectOption[]
+  options: PopselectItem[]
   disabled?: boolean
   /** 面板宽度（px），默认随内容 */
   panelWidth?: number
@@ -35,12 +43,45 @@ const panelId = `kb-popselect-${Math.random().toString(36).slice(2, 8)}`
 const activeIndex = ref(-1)
 
 const enabledIndexes = computed(() =>
-  props.options.reduce<number[]>((acc, o, i) => (o.disabled ? acc : (acc.push(i), acc)), []),
+  flatOptions.value.reduce<number[]>((acc, o, i) => (o.disabled ? acc : (acc.push(i), acc)), []),
 )
 
 const activeOptionId = computed(() =>
   open.value && activeIndex.value >= 0 ? `${panelId}-opt-${activeIndex.value}` : undefined,
 )
+
+function isGroup(item: PopselectItem): item is PopselectOptionGroup {
+  return 'options' in item && Array.isArray((item as PopselectOptionGroup).options)
+}
+
+/** 扁平化：分组项展开为顺序选项，键盘导航/aria 索引基于扁平列表 */
+const flatOptions = computed<PopselectOption[]>(() =>
+  props.options.flatMap((it) => (isGroup(it) ? it.options : [it])),
+)
+
+interface GroupSpan {
+  label: string | null
+  start: number
+  count: number
+}
+
+/** 渲染分段：连续散选项并入无标题段，分组各自成段 */
+const groupSpans = computed<GroupSpan[]>(() => {
+  const spans: GroupSpan[] = []
+  let start = 0
+  for (const it of props.options) {
+    if (isGroup(it)) {
+      if (it.options.length) spans.push({ label: it.label, start, count: it.options.length })
+      start += it.options.length
+    } else {
+      const last = spans[spans.length - 1]
+      if (last && last.label === null) last.count++
+      else spans.push({ label: null, start, count: 1 })
+      start++
+    }
+  }
+  return spans
+})
 
 function scrollActiveIntoView(): void {
   const el = document.getElementById(activeOptionId.value ?? '')
@@ -50,8 +91,8 @@ function scrollActiveIntoView(): void {
 function openPanel(): void {
   if (props.disabled) return
   open.value = true
-  const selIdx = props.options.findIndex((o) => o.value === props.modelValue)
-  activeIndex.value = selIdx >= 0 && !props.options[selIdx].disabled
+  const selIdx = flatOptions.value.findIndex((o) => o.value === props.modelValue)
+  activeIndex.value = selIdx >= 0 && !flatOptions.value[selIdx].disabled
     ? selIdx
     : enabledIndexes.value[0] ?? -1
   scrollActiveIntoView()
@@ -73,8 +114,8 @@ function moveActive(delta: 1 | -1): void {
   let idx = activeIndex.value
   do {
     idx += delta
-  } while (idx >= 0 && idx < props.options.length && props.options[idx].disabled)
-  if (idx >= 0 && idx < props.options.length) {
+  } while (idx >= 0 && idx < flatOptions.value.length && flatOptions.value[idx].disabled)
+  if (idx >= 0 && idx < flatOptions.value.length) {
     activeIndex.value = idx
     scrollActiveIntoView()
   }
@@ -88,7 +129,7 @@ function moveEdge(last: boolean): void {
 }
 
 function commitActive(): void {
-  const option = props.options[activeIndex.value]
+  const option = flatOptions.value[activeIndex.value]
   if (option) selectOption(option)
 }
 
@@ -173,23 +214,26 @@ onBeforeUnmount(() => document.removeEventListener('click', handleDocumentClick)
       role="listbox"
       :style="panelWidth ? { width: panelWidth + 'px' } : undefined"
     >
-      <div
-        v-for="(option, i) in options"
-        :id="`${panelId}-opt-${i}`"
-        :key="option.value"
-        class="kb-popselect__option"
-        :class="{
-          'kb-popselect__option--active': i === activeIndex,
-          'kb-popselect__option--selected': option.value === modelValue,
-          'kb-popselect__option--disabled': option.disabled,
-        }"
-        role="option"
-        :aria-selected="option.value === modelValue"
-        :aria-disabled="option.disabled || undefined"
-        @click.stop="selectOption(option)"
-      >
-        {{ option.label }}
-      </div>
+      <template v-for="span in groupSpans" :key="span.label ?? `plain-${span.start}`">
+        <div v-if="span.label" class="kb-popselect__group" role="presentation">{{ span.label }}</div>
+        <div
+          v-for="n in span.count"
+          :id="`${panelId}-opt-${span.start + n - 1}`"
+          :key="flatOptions[span.start + n - 1].value"
+          class="kb-popselect__option"
+          :class="{
+            'kb-popselect__option--active': span.start + n - 1 === activeIndex,
+            'kb-popselect__option--selected': flatOptions[span.start + n - 1].value === modelValue,
+            'kb-popselect__option--disabled': flatOptions[span.start + n - 1].disabled,
+          }"
+          role="option"
+          :aria-selected="flatOptions[span.start + n - 1].value === modelValue"
+          :aria-disabled="flatOptions[span.start + n - 1].disabled || undefined"
+          @click.stop="selectOption(flatOptions[span.start + n - 1])"
+        >
+          {{ flatOptions[span.start + n - 1].label }}
+        </div>
+      </template>
     </div>
   </Teleport>
 </template>
