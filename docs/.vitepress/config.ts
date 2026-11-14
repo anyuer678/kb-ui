@@ -128,6 +128,7 @@ export default defineConfig({
             { text: 'Dropdown 下拉菜单', link: '/components/dropdown' },
             { text: 'Segmented 分段控制器', link: '/components/segmented' },
             { text: 'Anchor 锚点', link: '/components/anchor' },
+            { text: 'Menu 菜单', link: '/components/menu' },
           ],
         },
         {
