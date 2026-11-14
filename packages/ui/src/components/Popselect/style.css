@@ -1,0 +1,50 @@
+.kb-popselect {
+  display: inline-block;
+  cursor: pointer;
+  outline: none;
+}
+
+.kb-popselect--disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.kb-popselect__panel {
+  position: absolute;
+  z-index: 1050;
+  min-width: 120px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 4px 0;
+  background: var(--kb-color-bg-elevated, var(--kb-color-bg, #fff));
+  border: 1px solid var(--kb-color-border);
+  border-radius: 6px;
+  box-shadow: var(--kb-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.1));
+  box-sizing: border-box;
+}
+
+.kb-popselect__option {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--kb-color-text);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.kb-popselect__option:hover:not(.kb-popselect__option--disabled) {
+  background: var(--kb-color-bg-hover, rgba(0, 0, 0, 0.04));
+}
+
+.kb-popselect__option--active {
+  background: var(--kb-color-bg-hover, rgba(0, 0, 0, 0.06));
+}
+
+.kb-popselect__option--selected {
+  color: var(--kb-color-primary);
+  font-weight: 500;
+}
+
+.kb-popselect__option--disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

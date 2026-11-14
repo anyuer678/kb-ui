@@ -1,0 +1,84 @@
+import { describe, it, expect } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
+import KbPopselect from '../Popselect.vue'
+
+const options = [
+  { label: '苹果', value: 'apple' },
+  { label: '香蕉', value: 'banana' },
+  { label: '不可选', value: 'x', disabled: true },
+]
+
+/** 面板经 Teleport 挂在 body 下，用 document 查询 */
+const panelOptions = () => Array.from(document.querySelectorAll('.kb-popselect__option'))
+
+describe('KbPopselect', () => {
+  it('点击触发器展开面板（Teleport 到 body）', async () => {
+    const wrapper = mount(KbPopselect, { props: { options } })
+    expect(document.querySelectorAll('.kb-popselect__panel')).toHaveLength(0)
+    await wrapper.find('.kb-popselect').trigger('click')
+    expect(panelOptions()).toHaveLength(3)
+    wrapper.unmount()
+  })
+
+  it('点击选项上抛并关闭面板', async () => {
+    const wrapper = mount(KbPopselect, { props: { options } })
+    await wrapper.find('.kb-popselect').trigger('click')
+    await panelOptions()[1].dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['banana'])
+    expect(document.querySelectorAll('.kb-popselect__panel')).toHaveLength(0)
+    wrapper.unmount()
+  })
+
+  it('disabled 选项不触发', async () => {
+    const wrapper = mount(KbPopselect, { props: { options } })
+    await wrapper.find('.kb-popselect').trigger('click')
+    await panelOptions()[2].dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    wrapper.unmount()
+  })
+
+  it('键盘 ArrowDown 高亮 + Enter 选中', async () => {
+    const wrapper = mount(KbPopselect, { props: { options } })
+    const trigger = wrapper.find('.kb-popselect')
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+    await trigger.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['apple'])
+    wrapper.unmount()
+  })
+
+  it('键盘跳过 disabled 项', async () => {
+    const wrapper = mount(KbPopselect, { props: { options, modelValue: 'banana' } })
+    const trigger = wrapper.find('.kb-popselect')
+    await trigger.trigger('keydown', { key: 'ArrowDown' }) // banana → 跳过 disabled → 无下一个（保持 banana）
+    await trigger.trigger('keydown', { key: 'ArrowUp' }) // banana → apple
+    await trigger.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['apple'])
+    wrapper.unmount()
+  })
+
+  it('已选值带 selected 标记', async () => {
+    const wrapper = mount(KbPopselect, { props: { options, modelValue: 'apple' } })
+    await wrapper.find('.kb-popselect').trigger('click')
+    expect(panelOptions()[0].classList.contains('kb-popselect__option--selected')).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('Escape 关闭面板', async () => {
+    const wrapper = mount(KbPopselect, { props: { options } })
+    await wrapper.find('.kb-popselect').trigger('click')
+    expect(document.querySelectorAll('.kb-popselect__panel')).toHaveLength(1)
+    await wrapper.find('.kb-popselect').trigger('keydown', { key: 'Escape' })
+    expect(document.querySelectorAll('.kb-popselect__panel')).toHaveLength(0)
+    wrapper.unmount()
+  })
+
+  it('disabled 触发器不展开', async () => {
+    const wrapper = mount(KbPopselect, { props: { options, disabled: true } })
+    await wrapper.find('.kb-popselect').trigger('click')
+    expect(document.querySelectorAll('.kb-popselect__panel')).toHaveLength(0)
+    wrapper.unmount()
+  })
+})
