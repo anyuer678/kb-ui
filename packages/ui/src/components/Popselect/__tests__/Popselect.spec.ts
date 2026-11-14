@@ -82,3 +82,14 @@ describe('KbPopselect', () => {
     wrapper.unmount()
   })
 })
+
+describe('KbPopselect 键盘补全', () => {
+  it('Home/End 跳首尾', async () => {
+    const wrapper = mount(KbPopselect, { props: { options } })
+    const trigger = wrapper.find('.kb-popselect')
+    await trigger.trigger('keydown', { key: 'ArrowDown' }) // 打开并高亮首个
+    await trigger.trigger('keydown', { key: 'End' })
+    await trigger.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['banana']) // End 跳过 disabled 到最后可用
+  })
+})

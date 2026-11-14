@@ -68,3 +68,18 @@ describe('KbInputOTP', () => {
     expect(wrapper.findAll('input')[1].attributes('aria-label')).toBe('验证码第 2 位')
   })
 })
+
+describe('KbInputOTP 方向键', () => {
+  it('ArrowLeft/Right 在格间移动焦点', async () => {
+    const wrapper = mount(KbInputOTP, {
+      props: { length: 4, modelValue: '12' },
+      attachTo: document.body,
+    })
+    const inputs = wrapper.findAll('input')
+    await inputs[2].trigger('keydown', { key: 'ArrowLeft' })
+    expect(document.activeElement).toBe(inputs[1].element)
+    await inputs[1].trigger('keydown', { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(inputs[2].element)
+    wrapper.unmount()
+  })
+})
