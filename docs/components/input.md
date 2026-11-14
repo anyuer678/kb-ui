@@ -38,6 +38,9 @@ const value = ref('')
 | `readonly` | `boolean` | `false` | 只读 |
 | `clearable` | `boolean` | `false` | 显示清除按钮 |
 | `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | 尺寸 |
+| `min` | `number \| string` | — | 原生数值约束下界（`type="number"` 时生效；未传不渲染该属性） |
+| `max` | `number \| string` | — | 原生数值约束上界（`type="number"` 时生效；未传不渲染该属性） |
+| `step` | `number \| string` | — | 原生数值步长（`type="number"` 时生效；未传不渲染该属性） |
 
 ### 事件
 
