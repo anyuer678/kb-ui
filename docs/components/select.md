@@ -29,7 +29,7 @@ const options = [
 | 属性 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `modelValue` | `string \| number` | — | 选中值 |
-| `options` | `SelectOption[]` | — | 选项列表 |
+| `options` | `SelectItem[]` | — | 选项列表；支持分组项 `{ label: 组标题, options: SelectOption[] }`（optgroup 等价），可与散选项混排 |
 | `placeholder` | `string` | `''` | 占位提示 |
 | `disabled` | `boolean` | `false` | 禁用 |
 | `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | 尺寸 |

@@ -9,9 +9,17 @@ export interface SelectOption {
   disabled?: boolean
 }
 
+/** 分组项（optgroup 等价能力，issue #70）：label 为组标题，options 为组内选项 */
+export interface SelectOptionGroup {
+  label: string
+  options: SelectOption[]
+}
+
+export type SelectItem = SelectOption | SelectOptionGroup
+
 export interface SelectProps {
   modelValue?: string | number
-  options: SelectOption[]
+  options: SelectItem[]
   placeholder?: string
   disabled?: boolean
   size?: 'small' | 'medium' | 'large'
@@ -35,12 +43,41 @@ const panelId = `kb-select-${Math.random().toString(36).slice(2, 8)}`
 const activeIndex = ref(-1)
 
 const selectedLabel = computed(
-  () => props.options.find((o) => o.value === props.modelValue)?.label ?? '',
+  () => flatOptions.value.find((o) => o.value === props.modelValue)?.label ?? '',
 )
 
 const enabledIndexes = computed(() =>
-  props.options.reduce<number[]>((acc, o, i) => (o.disabled ? acc : (acc.push(i), acc)), []),
+  flatOptions.value.reduce<number[]>((acc, o, i) => (o.disabled ? acc : (acc.push(i), acc)), []),
 )
+
+/** 扁平化：分组项展开为顺序选项，键盘导航/aria 索引全部基于扁平列表 */
+const flatOptions = computed<SelectOption[]>(() =>
+  props.options.flatMap((it) => (isGroup(it) ? it.options : [it])),
+)
+
+interface GroupSpan {
+  label: string | null // null = 无标题的散选项段
+  start: number
+  count: number
+}
+
+/** 渲染分段：连续散选项并入无标题段，分组各自成段 */
+const groupSpans = computed<GroupSpan[]>(() => {
+  const spans: GroupSpan[] = []
+  let start = 0
+  for (const it of props.options) {
+    if (isGroup(it)) {
+      if (it.options.length) spans.push({ label: it.label, start, count: it.options.length })
+      start += it.options.length
+    } else {
+      const last = spans[spans.length - 1]
+      if (last && last.label === null) last.count++
+      else spans.push({ label: null, start, count: 1 })
+      start++
+    }
+  }
+  return spans
+})
 
 const activeOptionId = computed(() =>
   open.value && activeIndex.value >= 0 ? `${panelId}-opt-${activeIndex.value}` : undefined,
@@ -62,10 +99,14 @@ function scrollActiveIntoView(): void {
   })
 }
 
+function isGroup(item: SelectItem): item is SelectOptionGroup {
+  return 'options' in item && Array.isArray((item as SelectOptionGroup).options)
+}
+
 function openPanel(focus: 'first' | 'selected'): void {
   open.value = true
-  const selIdx = props.options.findIndex((o) => o.value === props.modelValue)
-  if (focus === 'selected' && selIdx >= 0 && !props.options[selIdx].disabled) {
+  const selIdx = flatOptions.value.findIndex((o) => o.value === props.modelValue)
+  if (focus === 'selected' && selIdx >= 0 && !flatOptions.value[selIdx].disabled) {
     activeIndex.value = selIdx
   } else {
     activeIndex.value = enabledIndexes.value[0] ?? -1
@@ -93,8 +134,8 @@ function moveActive(delta: 1 | -1): void {
   let idx = activeIndex.value
   do {
     idx += delta
-  } while (idx >= 0 && idx < props.options.length && props.options[idx].disabled)
-  if (idx >= 0 && idx < props.options.length) {
+  } while (idx >= 0 && idx < flatOptions.value.length && flatOptions.value[idx].disabled)
+  if (idx >= 0 && idx < flatOptions.value.length) {
     activeIndex.value = idx
     scrollActiveIntoView()
   }
@@ -108,7 +149,7 @@ function moveEdge(last: boolean): void {
 }
 
 function commitActive(): void {
-  const option = props.options[activeIndex.value]
+  const option = flatOptions.value[activeIndex.value]
   if (option) selectOption(option)
 }
 
@@ -194,23 +235,26 @@ onBeforeUnmount(() => document.removeEventListener('click', handleOutsideClick))
       <span class="kb-select__arrow" aria-hidden="true">▾</span>
     </div>
     <div v-if="open" :id="panelId" class="kb-select__panel" role="listbox">
-      <div
-        v-for="(option, i) in options"
-        :id="`${panelId}-opt-${i}`"
-        :key="option.value"
-        class="kb-select__option"
-        :class="{
-          'kb-select__option--active': i === activeIndex,
-          'kb-select__option--selected': option.value === modelValue,
-          'kb-select__option--disabled': option.disabled,
-        }"
-        role="option"
-        :aria-selected="option.value === modelValue"
-        :aria-disabled="option.disabled || undefined"
-        @click="selectOption(option)"
-      >
-        {{ option.label }}
-      </div>
+      <template v-for="span in groupSpans" :key="span.label ?? `plain-${span.start}`">
+        <div v-if="span.label" class="kb-select__group" role="presentation">{{ span.label }}</div>
+        <div
+          v-for="n in span.count"
+          :id="`${panelId}-opt-${span.start + n - 1}`"
+          :key="flatOptions[span.start + n - 1].value"
+          class="kb-select__option"
+          :class="{
+            'kb-select__option--active': span.start + n - 1 === activeIndex,
+            'kb-select__option--selected': flatOptions[span.start + n - 1].value === modelValue,
+            'kb-select__option--disabled': flatOptions[span.start + n - 1].disabled,
+          }"
+          role="option"
+          :aria-selected="flatOptions[span.start + n - 1].value === modelValue"
+          :aria-disabled="flatOptions[span.start + n - 1].disabled || undefined"
+          @click="selectOption(flatOptions[span.start + n - 1])"
+        >
+          {{ flatOptions[span.start + n - 1].label }}
+        </div>
+      </template>
     </div>
   </div>
 </template>

@@ -132,3 +132,61 @@ describe('KbSelect 键盘导航与 ARIA', () => {
     expect(wrapper.find('.kb-select__option--active').text()).toContain('香蕉')
   })
 })
+
+describe('KbSelect 分组选项（issue #70）', () => {
+  const grouped = [
+    { label: '水果', options: [{ label: '苹果', value: 'apple' }, { label: '香蕉', value: 'banana' }] },
+    { label: '蔬菜', options: [{ label: '白菜', value: 'cabbage' }] },
+  ]
+
+  it('渲染组标题与全部扁平选项', async () => {
+    const wrapper = mount(KbSelect, { props: { options: grouped } })
+    await wrapper.find('.kb-select__trigger').trigger('click')
+    const groups = wrapper.findAll('.kb-select__group')
+    expect(groups).toHaveLength(2)
+    expect(groups[0].text()).toBe('水果')
+    expect(groups[1].text()).toBe('蔬菜')
+    expect(wrapper.findAll('.kb-select__option')).toHaveLength(3)
+  })
+
+  it('键盘跨组导航并回车选中', async () => {
+    const wrapper = mount(KbSelect, { props: { options: grouped } })
+    const trigger = wrapper.find('.kb-select__trigger')
+    await trigger.trigger('click')
+    for (let i = 0; i < 3; i++) await trigger.trigger('keydown', { key: 'ArrowDown' })
+    expect(wrapper.find('.kb-select__option--active').text()).toBe('白菜')
+    await trigger.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['cabbage'])
+  })
+
+  it('扁平与分组混排：顺序保持且归段正确', async () => {
+    const mixed = [
+      { label: '苹果', value: 'apple' },
+      { label: '柑橘', options: [{ label: '香蕉', value: 'banana' }] },
+      { label: '白菜', value: 'cabbage' },
+    ]
+    const wrapper = mount(KbSelect, { props: { options: mixed } })
+    await wrapper.find('.kb-select__trigger').trigger('click')
+    expect(wrapper.findAll('.kb-select__group')).toHaveLength(1)
+    const opts = wrapper.findAll('.kb-select__option')
+    expect(opts.map((o) => o.text())).toEqual(['苹果', '香蕉', '白菜'])
+    await opts[2].trigger('click')
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['cabbage'])
+  })
+
+  it('组内 disabled 选项被键盘跳过', async () => {
+    const withDisabled = [
+      { label: '组', options: [{ label: '不可选', value: 'x', disabled: true }, { label: '可选', value: 'y' }] },
+    ]
+    const wrapper = mount(KbSelect, { props: { options: withDisabled } })
+    const trigger = wrapper.find('.kb-select__trigger')
+    await trigger.trigger('click')
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+    expect(wrapper.find('.kb-select__option--active').text()).toBe('可选')
+  })
+
+  it('已选组内值时显示对应 label', () => {
+    const wrapper = mount(KbSelect, { props: { options: grouped, modelValue: 'cabbage' } })
+    expect(wrapper.find('.kb-select__trigger').text()).toContain('白菜')
+  })
+})
