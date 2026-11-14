@@ -76,6 +76,7 @@ export default defineConfig({
             { text: 'Space 间距', link: '/components/space' },
             { text: 'Divider 分割线', link: '/components/divider' },
             { text: 'Grid 栅格', link: '/components/grid' },
+            { text: 'Typography 排版', link: '/components/typography' },
           ],
         },
         {
