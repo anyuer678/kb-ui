@@ -1,0 +1,9 @@
+.kb-masonry {
+  box-sizing: border-box;
+}
+
+/* 子项禁止跨列断开，纵向留出间距 */
+.kb-masonry > * {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}

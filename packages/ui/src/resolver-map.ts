@@ -10,6 +10,7 @@
 
 /** 组件目录名与导出名一致，且各自有同名样式文件 */
 const SAME_NAME_ENTRIES = [
+  'Masonry',
   'Alert',
   'Avatar',
   'Badge',
