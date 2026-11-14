@@ -7,4 +7,11 @@
   --kb-color-text-3: #64748b;
   --kb-shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
   --kb-shadow-2: 0 4px 12px rgb(0 0 0 / 50%);
+  --kb-shadow-3: 0 8px 24px rgb(0 0 0 / 60%);
+  --kb-color-bg-hover: rgba(241, 245, 249, 0.06);
+  --kb-color-bg-disabled: rgba(241, 245, 249, 0.08);
+  --kb-color-bg-code: rgba(241, 245, 249, 0.08);
+  --kb-color-primary-bg: rgba(59, 130, 246, 0.22);
+  --kb-color-mark: #665210;
+  --kb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
