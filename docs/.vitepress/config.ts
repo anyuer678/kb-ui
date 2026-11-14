@@ -162,6 +162,7 @@ export default defineConfig({
             { text: 'Collapse 折叠面板', link: '/components/collapse' },
             { text: 'Drawer 抽屉', link: '/components/drawer' },
             { text: 'Popover 气泡卡片', link: '/components/popover' },
+            { text: 'Scrollbar 滚动条', link: '/components/scrollbar' },
             { text: 'Popconfirm 气泡确认', link: '/components/popconfirm' },
             { text: 'Notification 通知', link: '/components/notification' },
             { text: 'Result 结果页', link: '/components/result' },

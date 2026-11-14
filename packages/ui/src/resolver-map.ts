@@ -50,6 +50,7 @@ const SAME_NAME_ENTRIES = [
   'Search',
   'Segmented',
   'Select',
+  'Scrollbar',
   'Skeleton',
   'Slider',
   'Space',
