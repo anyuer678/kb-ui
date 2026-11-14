@@ -35,6 +35,7 @@ const SAME_NAME_ENTRIES = [
   'Icon',
   'Input',
   'InputNumber',
+  'InputOTP',
   'InputPassword',
   'List',
   'Loading',
