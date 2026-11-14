@@ -19,7 +19,7 @@
 .kb-menu__item {
   padding: 8px var(--kb-space-3);
   cursor: pointer;
-  color: var(--kb-color-text);
+  color: var(--kb-color-text-1);
   white-space: nowrap;
   user-select: none;
   list-style: none;
@@ -51,7 +51,7 @@
 .kb-menu__submenu-title {
   padding: 8px var(--kb-space-3);
   cursor: pointer;
-  color: var(--kb-color-text);
+  color: var(--kb-color-text-1);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -83,7 +83,7 @@
   border: 1px solid var(--kb-color-border);
   padding: 4px 0;
   min-width: 140px;
-  box-shadow: var(--kb-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.1));
+  box-shadow: var(--kb-shadow-2);
 }
 
 .kb-menu--horizontal .kb-menu__submenu {

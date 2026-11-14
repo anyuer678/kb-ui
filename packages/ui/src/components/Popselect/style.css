@@ -19,14 +19,14 @@
   background: var(--kb-color-bg-elevated, var(--kb-color-bg, #fff));
   border: 1px solid var(--kb-color-border);
   border-radius: 6px;
-  box-shadow: var(--kb-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.1));
+  box-shadow: var(--kb-shadow-2);
   box-sizing: border-box;
 }
 
 .kb-popselect__option {
   padding: 6px 12px;
   cursor: pointer;
-  color: var(--kb-color-text);
+  color: var(--kb-color-text-1);
   white-space: nowrap;
   user-select: none;
 }

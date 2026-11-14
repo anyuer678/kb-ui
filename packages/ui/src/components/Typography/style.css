@@ -1,5 +1,5 @@
 .kb-text--secondary {
-  color: var(--kb-color-text-secondary, rgba(0, 0, 0, 0.65));
+  color: var(--kb-color-text-2);
 }
 
 .kb-text--success {
@@ -28,7 +28,7 @@
 
 .kb-text--disabled {
   cursor: not-allowed;
-  color: var(--kb-color-text-disabled, rgba(0, 0, 0, 0.35));
+  color: var(--kb-color-text-3);
 }
 
 .kb-text__code {
@@ -50,7 +50,7 @@
 
 .kb-title {
   margin: 0;
-  color: var(--kb-color-text);
+  color: var(--kb-color-text-1);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -67,7 +67,7 @@
   border: none;
   background: none;
   cursor: pointer;
-  color: var(--kb-color-text-secondary, rgba(0, 0, 0, 0.45));
+  color: var(--kb-color-text-2);
   font-size: 0.85em;
   padding: 0 2px;
 }

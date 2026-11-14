@@ -12,7 +12,7 @@
   border: 1px solid var(--kb-color-border);
   border-radius: 6px;
   background: var(--kb-color-bg, #fff);
-  color: var(--kb-color-text);
+  color: var(--kb-color-text-1);
   box-sizing: border-box;
   caret-color: var(--kb-color-primary);
 }
