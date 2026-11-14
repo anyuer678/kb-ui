@@ -43,6 +43,7 @@ const SAME_NAME_ENTRIES = [
   'Pagination',
   'Popconfirm',
   'Popover',
+  'Popselect',
   'Progress',
   'Radio',
   'Rate',
