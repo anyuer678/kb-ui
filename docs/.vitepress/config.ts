@@ -156,7 +156,10 @@ export default defineConfig({
         },
         {
           text: '布局组件',
-          items: [{ text: 'Layout 布局', link: '/components/layout' }],
+          items: [
+            { text: 'Layout 布局', link: '/components/layout' },
+            { text: 'Masonry 瀑布流', link: '/components/masonry' },
+          ],
         },
         {
           text: '反馈与功能',
