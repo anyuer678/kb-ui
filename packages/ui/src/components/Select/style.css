@@ -106,3 +106,13 @@
   cursor: not-allowed;
   opacity: 0.55;
 }
+
+.kb-select__group {
+  padding: 6px 12px 2px;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--kb-color-text-secondary, var(--kb-color-text, inherit));
+  opacity: 0.72;
+  user-select: none;
+  pointer-events: none;
+}
