@@ -38,6 +38,7 @@ const SAME_NAME_ENTRIES = [
   'InputPassword',
   'List',
   'Loading',
+  'Menu',
   'Message',
   'Notification',
   'Pagination',

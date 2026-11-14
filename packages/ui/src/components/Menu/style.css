@@ -1,0 +1,91 @@
+.kb-menu {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--kb-color-bg-elevated, var(--kb-color-bg, #fff));
+  border-right: 1px solid var(--kb-color-border);
+  box-sizing: border-box;
+}
+
+.kb-menu--horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border-right: none;
+  border-bottom: 1px solid var(--kb-color-border);
+  padding: 0 var(--kb-space-3);
+}
+
+.kb-menu__item {
+  padding: 8px var(--kb-space-3);
+  cursor: pointer;
+  color: var(--kb-color-text);
+  white-space: nowrap;
+  user-select: none;
+  list-style: none;
+}
+
+.kb-menu--horizontal .kb-menu__item {
+  padding: 8px var(--kb-space-4, 16px);
+}
+
+.kb-menu__item:hover:not(.kb-menu__item--disabled) {
+  background: var(--kb-color-bg-hover, rgba(0, 0, 0, 0.04));
+}
+
+.kb-menu__item--active {
+  color: var(--kb-color-primary);
+  font-weight: 500;
+}
+
+.kb-menu--vertical .kb-menu__item--active {
+  background: var(--kb-color-primary-bg, rgba(16, 137, 255, 0.08));
+  border-right: 2px solid var(--kb-color-primary);
+}
+
+.kb-menu__item--disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.kb-menu__submenu-title {
+  padding: 8px var(--kb-space-3);
+  cursor: pointer;
+  color: var(--kb-color-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.kb-menu__submenu-title:hover {
+  background: var(--kb-color-bg-hover, rgba(0, 0, 0, 0.04));
+}
+
+.kb-menu__arrow {
+  font-size: 0.8em;
+  transition: transform 0.2s;
+}
+
+.kb-menu__submenu--open > .kb-menu__submenu-title .kb-menu__arrow {
+  transform: rotate(180deg);
+}
+
+.kb-menu__sub {
+  margin: 0;
+  padding: 0 0 0 var(--kb-space-4, 16px);
+  list-style: none;
+}
+
+.kb-menu--horizontal .kb-menu__sub {
+  position: absolute;
+  background: var(--kb-color-bg-elevated, var(--kb-color-bg, #fff));
+  border: 1px solid var(--kb-color-border);
+  padding: 4px 0;
+  min-width: 140px;
+  box-shadow: var(--kb-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+.kb-menu--horizontal .kb-menu__submenu {
+  position: relative;
+}
