@@ -76,7 +76,6 @@ export default defineConfig({
             { text: 'Space 间距', link: '/components/space' },
             { text: 'Divider 分割线', link: '/components/divider' },
             { text: 'Grid 栅格', link: '/components/grid' },
-            { text: 'Typography 排版', link: '/components/typography' },
           ],
         },
         {
@@ -129,7 +128,6 @@ export default defineConfig({
             { text: 'Dropdown 下拉菜单', link: '/components/dropdown' },
             { text: 'Segmented 分段控制器', link: '/components/segmented' },
             { text: 'Anchor 锚点', link: '/components/anchor' },
-            { text: 'Menu 菜单', link: '/components/menu' },
           ],
         },
         {
@@ -145,7 +143,6 @@ export default defineConfig({
             { text: 'ColorPicker 颜色选择', link: '/components/color-picker' },
             { text: 'Transfer 穿梭框', link: '/components/transfer' },
             { text: 'Cascader 级联选择', link: '/components/cascader' },
-            { text: 'InputOTP 验证码输入', link: '/components/input-otp' },
             { text: 'Rate 评分', link: '/components/rate' },
             { text: 'Slider 滑块', link: '/components/slider' },
             { text: 'InputPassword 密码输入', link: '/components/input-password' },
@@ -157,10 +154,7 @@ export default defineConfig({
         },
         {
           text: '布局组件',
-          items: [
-            { text: 'Layout 布局', link: '/components/layout' },
-            { text: 'Masonry 瀑布流', link: '/components/masonry' },
-          ],
+          items: [{ text: 'Layout 布局', link: '/components/layout' }],
         },
         {
           text: '反馈与功能',
@@ -168,7 +162,7 @@ export default defineConfig({
             { text: 'Collapse 折叠面板', link: '/components/collapse' },
             { text: 'Drawer 抽屉', link: '/components/drawer' },
             { text: 'Popover 气泡卡片', link: '/components/popover' },
-            { text: 'Popselect 弹出选择', link: '/components/popselect' },
+            { text: 'Scrollbar 滚动条', link: '/components/scrollbar' },
             { text: 'Popconfirm 气泡确认', link: '/components/popconfirm' },
             { text: 'Notification 通知', link: '/components/notification' },
             { text: 'Result 结果页', link: '/components/result' },

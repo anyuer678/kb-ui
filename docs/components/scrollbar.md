@@ -21,7 +21,13 @@
 | `height` | `number` | — | 容器高度（px）；不传由外部样式决定 |
 | `autoHide` | `number` | `800` | 交互后自动隐藏延时（ms）；`0` 常显 |
 
+## 横向模式
+
+`orientation="horizontal"` 时轨道位于底部，基于横向溢出（`scrollWidth`）计算 thumb；拖拽/点击翻页沿 `scrollLeft` 方向。
+
 ## 说明
+
+- v1.1 起支持 `orientation`（vertical/horizontal）；此前仅纵向；
 
 - 内层为真实滚动容器（原生滚动条已隐藏），外层 overlay 轨道；
 - thumb 高度按 `clientHeight/scrollHeight` 比例，最小 20px；拖拽与点击轨道翻页均支持；
