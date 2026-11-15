@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
+import fs from 'node:fs'
+import path from 'node:path'
 import KbMasonry from '../Masonry.vue'
 
 describe('KbMasonry', () => {
@@ -35,8 +37,5 @@ describe('KbMasonry', () => {
 })
 
 function readStyle(): string {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const fs = require('node:fs') as typeof import('node:fs')
-  const path = require('node:path') as typeof import('node:path')
   return fs.readFileSync(path.resolve(__dirname, '../style.css'), 'utf-8')
 }

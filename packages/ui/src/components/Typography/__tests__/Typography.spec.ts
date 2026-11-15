@@ -30,7 +30,7 @@ describe('KbText', () => {
 
   it('mark 渲染 <mark>、delete 渲染 <del>', () => {
     expect(mount(KbText, { props: { mark: true }, slots: { default: 'm' } }).find('mark').exists()).toBe(true)
-    expect(mount(KbText, { props: { delete: true }, slots: { default: 'd' } }).find('del').exists()).toBe(true)
+    expect(mount(KbText, { props: { strikethrough: true }, slots: { default: 'd' } }).find('del').exists()).toBe(true)
   })
 
   it('disabled 带类', () => {

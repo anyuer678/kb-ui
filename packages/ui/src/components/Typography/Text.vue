@@ -9,11 +9,11 @@ export interface TextProps {
   strong?: boolean
   italic?: boolean
   underline?: boolean
-  /** 删除线（渲染 <del>） */
-  delete?: boolean
+  /** 删除线（渲染 <del>）；命名避开 JS 保留字 delete */
+  strikethrough?: boolean
   /** 高亮标记（渲染 <mark>） */
   mark?: boolean
-  /** 行内代码（渲染 <code>，优先级高于 mark/delete） */
+  /** 行内代码（渲染 <code>，优先级高于 mark/strikethrough） */
   code?: boolean
   disabled?: boolean
 }
@@ -45,7 +45,7 @@ const classes = computed(() => [
   <span :class="classes">
     <code v-if="code" class="kb-text__code"><slot /></code>
     <mark v-else-if="mark" class="kb-text__mark"><slot /></mark>
-    <del v-else-if="delete" class="kb-text__del"><slot /></del>
+    <del v-else-if="strikethrough" class="kb-text__del"><slot /></del>
     <slot v-else />
   </span>
 </template>

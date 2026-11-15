@@ -11,7 +11,7 @@
 <KbText strong>加粗</KbText> ·
 <KbText italic>斜体</KbText> ·
 <KbText underline>下划线</KbText> ·
-<KbText delete>删除线</KbText> ·
+<KbText strikethrough>删除线</KbText> ·
 <KbText mark>高亮</KbText> ·
 <KbText code>const x = 1</KbText> ·
 <KbText disabled>禁用</KbText>
@@ -38,7 +38,7 @@
 |---|---|---|---|
 | `type` | `'secondary' \| 'success' \| 'warning' \| 'danger'` | — | 语义色 |
 | `strong` / `italic` / `underline` | `boolean` | `false` | 加粗 / 斜体 / 下划线 |
-| `delete` | `boolean` | `false` | 删除线（渲染 `<del>`） |
+| `strikethrough` | `boolean` | `false` | 删除线（渲染 `<del>`；命名避开 JS 保留字 `delete`） |
 | `mark` | `boolean` | `false` | 高亮（渲染 `<mark>`） |
 | `code` | `boolean` | `false` | 行内代码（渲染 `<code>`，优先于 mark/delete） |
 | `disabled` | `boolean` | `false` | 禁用态 |

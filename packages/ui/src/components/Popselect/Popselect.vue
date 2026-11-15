@@ -208,8 +208,8 @@ onBeforeUnmount(() => document.removeEventListener('click', handleDocumentClick)
   <Teleport to="body">
     <div
       v-if="open"
-      :ref="(el) => { panelEl = el as HTMLElement | null }"
       :id="panelId"
+      :ref="(el) => { panelEl = el as HTMLElement | null }"
       class="kb-popselect__panel"
       role="listbox"
       :style="panelWidth ? { width: panelWidth + 'px' } : undefined"
