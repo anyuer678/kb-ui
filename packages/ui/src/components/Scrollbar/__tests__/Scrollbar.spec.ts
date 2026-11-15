@@ -82,3 +82,56 @@ describe('KbScrollbar', () => {
     wrapper.unmount()
   })
 })
+
+describe('KbScrollbar 横向模式', () => {
+  const HGeom = (el: HTMLElement, sw: number, cw: number, sl = 0) => {
+    Object.defineProperty(el, 'scrollWidth', { value: sw, configurable: true })
+    Object.defineProperty(el, 'clientWidth', { value: cw, configurable: true })
+    const state = { scrollLeft: sl }
+    Object.defineProperty(el, 'scrollLeft', {
+      get: () => state.scrollLeft,
+      set: (v) => { state.scrollLeft = v },
+      configurable: true,
+    })
+    return state
+  }
+
+  it('横向：有溢出时渲染 thumb（宽度按比例）', async () => {
+    const wrapper = mount(KbScrollbar, { props: { orientation: 'horizontal' } })
+    const view = wrapper.find('.kb-scrollbar__view').element as HTMLElement
+    HGeom(view, 1000, 100)
+    await wrapper.vm.update()
+    await nextTick()
+    const thumb = wrapper.find('.kb-scrollbar__thumb')
+    expect(thumb.isVisible()).toBe(true)
+    expect(thumb.attributes('style')).toContain('height: 20px') // thumb 最小尺寸
+    wrapper.unmount()
+  })
+
+  it('横向：拖拽按比例写回 scrollLeft', async () => {
+    const wrapper = mount(KbScrollbar, {
+      props: { orientation: 'horizontal', autoHide: 0 },
+      attachTo: document.body,
+    })
+    const view = wrapper.find('.kb-scrollbar__view').element as HTMLElement
+    const state = HGeom(view, 1000, 100, 0)
+    await wrapper.vm.update()
+    await nextTick()
+    await wrapper.find('.kb-scrollbar__thumb').trigger('mousedown', { clientX: 0 })
+    await document.dispatchEvent(new MouseEvent('mousemove', { clientX: 80 }))
+    await nextTick()
+    expect(state.scrollLeft).toBe(900)
+    await document.dispatchEvent(new MouseEvent('mouseup'))
+    wrapper.unmount()
+  })
+
+  it('横向：无横向溢出时隐藏', async () => {
+    const wrapper = mount(KbScrollbar, { props: { orientation: 'horizontal' } })
+    const view = wrapper.find('.kb-scrollbar__view').element as HTMLElement
+    HGeom(view, 80, 100)
+    await wrapper.vm.update()
+    await nextTick()
+    expect(wrapper.find('.kb-scrollbar__thumb').isVisible()).toBe(false)
+    wrapper.unmount()
+  })
+})

@@ -4,10 +4,10 @@
   box-sizing: border-box;
 }
 
-/* 内层真实滚动容器：隐藏原生滚动条 */
+/* 内层真实滚动容器：双向隐藏原生滚动条 */
 .kb-scrollbar__view {
   height: 100%;
-  overflow-y: auto;
+  overflow: auto;
   scrollbar-width: none;
   box-sizing: border-box;
 }
@@ -18,22 +18,42 @@
 
 .kb-scrollbar__track {
   position: absolute;
-  top: 2px;
-  right: 2px;
-  bottom: 2px;
-  width: 6px;
+  z-index: 1;
   border-radius: 3px;
   background: transparent;
   transition: background 0.2s;
 }
 
+/* 纵向：右侧竖轨 */
+.kb-scrollbar--vertical .kb-scrollbar__track {
+  top: 2px;
+  right: 2px;
+  bottom: 2px;
+  width: 6px;
+}
+
+/* 横向：底部横轨 */
+.kb-scrollbar--horizontal .kb-scrollbar__track {
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: 6px;
+}
+
 .kb-scrollbar:hover .kb-scrollbar__track {
-  background: var(--kb-color-bg-hover, rgba(0, 0, 0, 0.06));
+  background: var(--kb-color-bg-hover);
 }
 
 .kb-scrollbar__thumb {
-  width: 6px;
+  background: var(--kb-color-text-2);
   border-radius: 3px;
-  background: var(--kb-color-text-secondary, rgba(0, 0, 0, 0.3));
   cursor: pointer;
+}
+
+.kb-scrollbar--vertical .kb-scrollbar__thumb {
+  width: 6px;
+}
+
+.kb-scrollbar--horizontal .kb-scrollbar__thumb {
+  height: 6px;
 }
