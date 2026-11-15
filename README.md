@@ -48,6 +48,7 @@
 
 - **新增 11 个组件**：`AutoComplete`、`TreeSelect`、`TimePicker`（表单三件套）、`Image`、`ImagePreview`（图片预览）、`Affix`、`BackTop`、`Anchor`（滚动定位三件套）、`Splitter`、`Tour`、`ContextMenu`——每个都含独立 `style.css`、单元测试与文档页
 - **再新增 5 个组件**：`Layout`（Header/Sider/Content/Footer 组合布局）、`FloatButton` / `FloatButtonGroup`（悬浮按钮组）、`Mentions`（@ 提及输入）、`VirtualList`（定高虚拟滚动列表）、`QRCode`（零依赖自研二维码编码器，SVG 单 path 渲染，与参考库 `qrcode` 逐位交叉验证一致）——每个均含独立 `style.css`、单元测试、playground 演示与文档页，并接入按需引入与 SSR 冒烟
+- **2026-11 新增 6 组件 + 指令层 + 2 交互增强**：`Menu`（纵横双模式/二级子菜单/键盘导航）、`Typography` 三件套（Text 语义色与 mark/code/del、Title 可复制、Ellipsis 单多行截断）、`Masonry` 瀑布流（CSS columns）、`InputOTP` 验证码输入（自动前进/粘贴分发/mask）、`Popselect` 弹出选择（含分组，与 Select 同模型）、`Scrollbar` 自定义滚动条（纵横双轴/autoHide）；`Input` 支持 min/max/step 透传、`Select` 支持分组选项（均闭合 issue）；新增 `v-infinite-scroll` 指令层与 Table 虚拟滚动三阶段（spacer/动态行高/兼容收尾）——全部接入守卫体系（styleEntryMap/all.css/tokens/docs 导航/docs-claims 五件套）并修复其拦截的集成疏漏
 - **`ConfigProvider` + 国际化**：`locale` / `size` / `zIndex` / `theme` 统一注入；内置 `zh-CN`、`en-US` 语言包，`useLocale()` 返回响应式 `locale`，切换即时重渲染；Empty / List / Search / Popconfirm / Cascader / Calendar / Carousel / ColorPicker / InputPassword / Pagination / DatePicker / Table / Transfer / Upload / Dialog / Form 共 16 个组件完成文案国际化，主题同步到 `<html data-theme>`
 - **按需引入 + IDE 类型**：新增独立构建入口 `kb-ui-vue/resolver`（导出 `KbResolver`）与 `dist/global.d.ts`（70 条全局组件声明）
 - **文档**：新增 `guide/i18n.md`、`guide/on-demand.md`、`components/config-provider.md` 以及 16 个新组件文档页（11 + 5），侧边栏已挂载
