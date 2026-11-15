@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5-42b883)](https://vuejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://www.typescriptlang.org/)
-[![组件](https://img.shields.io/badge/组件-73-10b981)](https://anyuer678.github.io/kb-ui/)
+[![组件](https://img.shields.io/badge/组件-79-10b981)](https://anyuer678.github.io/kb-ui/)
 [![主题](https://img.shields.io/badge/主题-46-8b5cf6)](https://anyuer678.github.io/kb-ui/)
 [![npm](https://img.shields.io/badge/npm-四包已发布-cb3837)](https://www.npmjs.com/package/kb-ui-vue)
 
@@ -28,7 +28,7 @@
 
 ## 功能特性
 
-### 组件库（`kb-ui-vue`，73 组件）
+### 组件库（`kb-ui-vue`，79 组件）
 - **覆盖常用场景**：基础（Button/Icon/Tag/Space/Divider/Grid）、表单（Input/Select/Checkbox/Radio/Switch/Form/DatePicker/TimePicker/AutoComplete/TreeSelect/Upload/Tree/Cascader/Transfer…）、反馈（Dialog/Drawer/Message/Notification/Tooltip/Popover/Popconfirm…）、数据（Table/Calendar/Statistic/Descriptions/Timeline/Carousel…）、图片（Image/ImagePreview）、滚动与浮层（Affix/BackTop/Anchor/Splitter/Tour/ContextMenu…）
 - **全局配置与国际化**：`ConfigProvider` 统一注入 `locale` / `size` / `zIndex` / `theme`；内置 `zh-CN` 与 `en-US` 语言包，运行时一行切换，含文案的组件已全部接入多语言
 - **按需引入**：`kb-ui-vue/resolver` 导出 `KbResolver`，配合 `unplugin-vue-components` 自动引入组件及其样式（自动处理 `Row/Col→Grid`、`FormItem→Form` 的样式复用）
@@ -44,7 +44,7 @@
 | ✅ 基础 | Alert, Avatar, BackTop, Badge, Breadcrumb, Button, Calendar, Card, Carousel, Checkbox, Collapse, ColorPicker, ConfigProvider, CountUp, Descriptions, Dialog, Divider, Drawer, Dropdown, Empty, FloatButton, Icon, Image, Input, InputNumber, InputPassword, Layout, List, Loading, Mentions, Message, Notification, Pagination, Popconfirm, Popover, Progress, QRCode, Radio, Rate, Result, Search, Segmented, Skeleton, Slider, Space, Statistic, Steps, Switch, Tag, Textarea, TimePicker, Tooltip, Upload, VirtualList, Watermark |
 | 🔧 进阶 | Affix（吸顶吸底，占位不跳动）, Anchor（滚动高亮导航）, AutoComplete（本地/远程建议）, Cascader（异步加载/清空）, ContextMenu（视口边界翻转）, DatePicker（单日期/范围/多选）, Form（校验+动态字段）, Grid（响应式布局）, ImagePreview（缩放/旋转/键盘切换）, Select（搜索+键盘导航）, Splitter（拖拽/键盘分栏）, Table（排序/分页/固定列/行选择/服务端分页）, Tabs, Timeline, Tour（分步引导）, Transfer（搜索/分页/全选）, Tree（虚拟滚动/拖拽排序）, TreeSelect（树形下拉/单选多选） |
 
-### 近期更新（73 组件 / 全局配置 / 按需引入 / 质量门禁）
+### 近期更新（79 组件 / 全局配置 / 按需引入 / 质量门禁）
 
 - **新增 11 个组件**：`AutoComplete`、`TreeSelect`、`TimePicker`（表单三件套）、`Image`、`ImagePreview`（图片预览）、`Affix`、`BackTop`、`Anchor`（滚动定位三件套）、`Splitter`、`Tour`、`ContextMenu`——每个都含独立 `style.css`、单元测试与文档页
 - **再新增 5 个组件**：`Layout`（Header/Sider/Content/Footer 组合布局）、`FloatButton` / `FloatButtonGroup`（悬浮按钮组）、`Mentions`（@ 提及输入）、`VirtualList`（定高虚拟滚动列表）、`QRCode`（零依赖自研二维码编码器，SVG 单 path 渲染，与参考库 `qrcode` 逐位交叉验证一致）——每个均含独立 `style.css`、单元测试、playground 演示与文档页，并接入按需引入与 SSR 冒烟
@@ -155,7 +155,7 @@ pnpm sync:api-template:check    # 只校验是否漂移（CI 会跑这一步）
 ```
 kb-ui/
 ├── packages/
-│   ├── ui/            # kb-ui-vue 组件库（73 组件；visual/ 为视觉回归取样台与基线）
+│   ├── ui/            # kb-ui-vue 组件库（79 组件；visual/ 为视觉回归取样台与基线）
 │   ├── utils/         # @yuer678/kb-utils 工具函数库（含 HTTP 请求层）
 │   ├── api/           # @yuer678/kb-api 参考后端（Express + Zod）
 │   ├── config/        # 共享工程配置（tsconfig/eslint/prettier/stylelint）

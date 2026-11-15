@@ -12,7 +12,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff)](https://vitejs.dev/)
 [![pnpm](https://img.shields.io/badge/pnpm-10-f69220)](https://pnpm.io/)
-[![Components](https://img.shields.io/badge/Components-73-10b981)](https://github.com/anyuer678/kb-ui)
+[![Components](https://img.shields.io/badge/Components-79-10b981)](https://github.com/anyuer678/kb-ui)
 [![Themes](https://img.shields.io/badge/Themes-46-8b5cf6)](https://github.com/anyuer678/kb-ui)
 [![Page Modules](https://img.shields.io/badge/Page_Modules-36+-f59e0b)](https://github.com/anyuer678/kb-ui)
 
@@ -26,7 +26,7 @@
 
 ## Features
 
-### Component library (`kb-ui-vue`, 73 components)
+### Component library (`kb-ui-vue`, 79 components)
 - **Common scenarios covered**: basics (Button/Icon/Tag/Space/Divider/Grid), forms (Input/Select/Checkbox/Radio/Switch/Form/DatePicker/TimePicker/AutoComplete/TreeSelect/Upload/Tree/Cascader/Transfer…), feedback (Dialog/Drawer/Message/Notification/Tooltip/Popover/Popconfirm…), data (Table/Calendar/Statistic/Descriptions/Timeline/Carousel…), images (Image/ImagePreview), scrolling & overlays (Affix/BackTop/Anchor/Splitter/Tour/ContextMenu…)
 - **Global config & i18n**: `ConfigProvider` injects `locale` / `size` / `zIndex` / `theme` in one place; built-in `zh-CN` and `en-US` locale packs switch at runtime in one line, and every component with copy has been wired for i18n
 - **On-demand imports**: `kb-ui-vue/resolver` exports `KbResolver` for `unplugin-vue-components` auto-import of components and their styles (including style reuse for `Row/Col→Grid` and `FormItem→Form`)
@@ -42,7 +42,7 @@
 | ✅ Basic | Alert, Avatar, BackTop, Badge, Breadcrumb, Button, Calendar, Card, Carousel, Checkbox, Collapse, ColorPicker, ConfigProvider, CountUp, Descriptions, Dialog, Divider, Drawer, Dropdown, Empty, FloatButton, Icon, Image, Input, InputNumber, InputPassword, Layout, List, Loading, Mentions, Message, Notification, Pagination, Popconfirm, Popover, Progress, QRCode, Radio, Rate, Result, Search, Segmented, Skeleton, Slider, Space, Statistic, Steps, Switch, Tag, Textarea, TimePicker, Tooltip, Upload, VirtualList, Watermark |
 | 🔧 Advanced | Affix (sticky top/bottom without jumpiness), Anchor (scroll-highlight nav), AutoComplete (local/remote suggestions), Cascader (async loading/clearing), ContextMenu (viewport edge flipping), DatePicker (single/range/multiple), Form (validation + dynamic fields), Grid (responsive layout), ImagePreview (zoom/rotate/keyboard nav), Select (search + keyboard nav), Splitter (drag/keyboard split), Table (sorting/pagination/fixed columns/row selection/server-side pagination), Tabs, Timeline, Tour (step-by-step guide), Transfer (search/pagination/select-all), Tree (virtual scroll/drag sort), TreeSelect (tree dropdown, single/multiple) |
 
-### Recent updates (73 components / global config / on-demand imports / quality gates)
+### Recent updates (79 components / global config / on-demand imports / quality gates)
 
 - **11 new components**: `AutoComplete`, `TreeSelect`, `TimePicker` (form trio), `Image`, `ImagePreview`, `Affix`, `BackTop`, `Anchor` (scroll-positioning trio), `Splitter`, `Tour`, `ContextMenu` — each with its own `style.css`, unit tests, and docs page
 - **5 more components**: `Layout` (Header/Sider/Content/Footer compositions), `FloatButton` / `FloatButtonGroup`, `Mentions` (@ mentions input), `VirtualList` (fixed-height virtual scrolling list), `QRCode` (zero-dependency self-built QR encoder, single-path SVG rendering, cross-verified bit-for-bit against the reference `qrcode` library) — each with its own `style.css`, unit tests, playground demo, docs page, plus on-demand import and SSR smoke integration
@@ -152,7 +152,7 @@ pnpm sync:api-template:check    # drift check only (CI runs this)
 ```
 kb-ui/
 ├── packages/
-│   ├── ui/            # kb-ui-vue component library (73 components; visual/ holds the visual-regression harness and baselines)
+│   ├── ui/            # kb-ui-vue component library (79 components; visual/ holds the visual-regression harness and baselines)
 │   ├── utils/         # @yuer678/kb-utils utility library (incl. HTTP request layer)
 │   ├── api/           # @yuer678/kb-api reference backend (Express + Zod)
 │   ├── config/        # shared engineering config (tsconfig/eslint/prettier/stylelint)
